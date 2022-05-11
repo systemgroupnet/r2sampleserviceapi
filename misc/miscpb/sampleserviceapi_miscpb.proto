@@ -1,0 +1,17 @@
+syntax = "proto3";
+package hs.r2.sampleserviceapi.misc.miscpb;
+option go_package = "hs.ir/r2/sampleserviceapi/misc/miscpb";
+
+import "google/protobuf/timestamp.proto";
+
+message DaysAfterNowRequest {
+    int32 days = 1;
+}
+
+message DaysAfterNowResponse {
+    google.protobuf.Timestamp the_time = 1;
+}
+
+service MiscService {
+    rpc DaysAfterNow(DaysAfterNowRequest) returns (DaysAfterNowResponse);
+}
