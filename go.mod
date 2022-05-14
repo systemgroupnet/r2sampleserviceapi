@@ -1,4 +1,4 @@
-module hs.ir/r2/r2sampleserviceapi
+module hs.ir/r2/sampleserviceapi
 
 go 1.18
 
