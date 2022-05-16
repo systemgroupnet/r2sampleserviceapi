@@ -1,6 +1,6 @@
 syntax = "proto3";
-package hs.r2.sampleserviceapi.misc.miscpb;
-option go_package = "hs.ir/r2/sampleserviceapi/misc/miscpb";
+package hs.r2.sampleserviceapi.miscfeat.miscfeatpb;
+option go_package = "hs.ir/r2/sampleserviceapi/miscfeat/miscfeatpb";
 
 import "google/protobuf/timestamp.proto";
 
@@ -12,6 +12,6 @@ message DaysAfterNowResponse {
     google.protobuf.Timestamp the_time = 1;
 }
 
-service MiscService {
+service MiscFeatService {
     rpc DaysAfterNow(DaysAfterNowRequest) returns (DaysAfterNowResponse);
 }
