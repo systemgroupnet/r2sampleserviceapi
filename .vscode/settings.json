@@ -15,10 +15,12 @@
         "Idxs",
         "miscfeat",
         "miscfeatpb",
+        "peoplepb",
         "proto",
         "protobuf",
         "protoc",
         "protoimpl",
+        "protoreflect",
         "sampleserviceapi",
         "timestamppb"
     ]
