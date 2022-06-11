@@ -24,6 +24,8 @@ const _ = grpc.SupportPackageIsVersion7
 type PeopleServiceClient interface {
 	AddPerson(ctx context.Context, in *AddPersonRequest, opts ...grpc.CallOption) (*AddPersonResponse, error)
 	AddPlace(ctx context.Context, in *AddPlaceRequest, opts ...grpc.CallOption) (*AddPlaceResponse, error)
+	AddVisit(ctx context.Context, in *AddVisitRequest, opts ...grpc.CallOption) (*AddVisitResponse, error)
+	DeletePerson(ctx context.Context, in *DeletePersonRequest, opts ...grpc.CallOption) (*DeletePersonResponse, error)
 }
 
 type peopleServiceClient struct {
@@ -52,12 +54,32 @@ func (c *peopleServiceClient) AddPlace(ctx context.Context, in *AddPlaceRequest,
 	return out, nil
 }
 
+func (c *peopleServiceClient) AddVisit(ctx context.Context, in *AddVisitRequest, opts ...grpc.CallOption) (*AddVisitResponse, error) {
+	out := new(AddVisitResponse)
+	err := c.cc.Invoke(ctx, "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/AddVisit", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *peopleServiceClient) DeletePerson(ctx context.Context, in *DeletePersonRequest, opts ...grpc.CallOption) (*DeletePersonResponse, error) {
+	out := new(DeletePersonResponse)
+	err := c.cc.Invoke(ctx, "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/DeletePerson", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PeopleServiceServer is the server API for PeopleService service.
 // All implementations must embed UnimplementedPeopleServiceServer
 // for forward compatibility
 type PeopleServiceServer interface {
 	AddPerson(context.Context, *AddPersonRequest) (*AddPersonResponse, error)
 	AddPlace(context.Context, *AddPlaceRequest) (*AddPlaceResponse, error)
+	AddVisit(context.Context, *AddVisitRequest) (*AddVisitResponse, error)
+	DeletePerson(context.Context, *DeletePersonRequest) (*DeletePersonResponse, error)
 	mustEmbedUnimplementedPeopleServiceServer()
 }
 
@@ -70,6 +92,12 @@ func (UnimplementedPeopleServiceServer) AddPerson(context.Context, *AddPersonReq
 }
 func (UnimplementedPeopleServiceServer) AddPlace(context.Context, *AddPlaceRequest) (*AddPlaceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddPlace not implemented")
+}
+func (UnimplementedPeopleServiceServer) AddVisit(context.Context, *AddVisitRequest) (*AddVisitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddVisit not implemented")
+}
+func (UnimplementedPeopleServiceServer) DeletePerson(context.Context, *DeletePersonRequest) (*DeletePersonResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeletePerson not implemented")
 }
 func (UnimplementedPeopleServiceServer) mustEmbedUnimplementedPeopleServiceServer() {}
 
@@ -120,6 +148,42 @@ func _PeopleService_AddPlace_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PeopleService_AddVisit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddVisitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PeopleServiceServer).AddVisit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/AddVisit",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PeopleServiceServer).AddVisit(ctx, req.(*AddVisitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PeopleService_DeletePerson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePersonRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PeopleServiceServer).DeletePerson(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/DeletePerson",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PeopleServiceServer).DeletePerson(ctx, req.(*DeletePersonRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PeopleService_ServiceDesc is the grpc.ServiceDesc for PeopleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -134,6 +198,14 @@ var PeopleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddPlace",
 			Handler:    _PeopleService_AddPlace_Handler,
+		},
+		{
+			MethodName: "AddVisit",
+			Handler:    _PeopleService_AddVisit_Handler,
+		},
+		{
+			MethodName: "DeletePerson",
+			Handler:    _PeopleService_DeletePerson_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

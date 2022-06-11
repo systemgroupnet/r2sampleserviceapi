@@ -34,7 +34,33 @@ message AddPlaceResponse {
     Place place = 1;
 }
 
+message Visit {
+    int64 id = 1;
+    int64 person_id = 2;
+    int64 place_id = 3;
+    google.protobuf.Timestamp visited_at = 4;
+    string description = 5;
+    google.protobuf.Timestamp updated_at = 6;
+}
+
+message AddVisitRequest {
+    Visit visit = 1;
+}
+
+message AddVisitResponse {
+    Visit visit = 1;
+}
+
+message DeletePersonRequest {
+    int64 id = 1;
+}
+
+message DeletePersonResponse {
+}
+
 service PeopleService {
     rpc AddPerson(AddPersonRequest) returns (AddPersonResponse);
     rpc AddPlace(AddPlaceRequest) returns (AddPlaceResponse);
+    rpc AddVisit(AddVisitRequest) returns (AddVisitResponse);
+    rpc DeletePerson(DeletePersonRequest) returns (DeletePersonResponse);
 }

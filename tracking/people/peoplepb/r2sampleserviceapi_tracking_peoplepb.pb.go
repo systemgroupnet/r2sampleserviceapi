@@ -351,6 +351,272 @@ func (x *AddPlaceResponse) GetPlace() *Place {
 	return nil
 }
 
+type Visit struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id          int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	PersonId    int64                  `protobuf:"varint,2,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	PlaceId     int64                  `protobuf:"varint,3,opt,name=place_id,json=placeId,proto3" json:"place_id,omitempty"`
+	VisitedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=visited_at,json=visitedAt,proto3" json:"visited_at,omitempty"`
+	Description string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	UpdatedAt   *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+}
+
+func (x *Visit) Reset() {
+	*x = Visit{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *Visit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Visit) ProtoMessage() {}
+
+func (x *Visit) ProtoReflect() protoreflect.Message {
+	mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Visit.ProtoReflect.Descriptor instead.
+func (*Visit) Descriptor() ([]byte, []int) {
+	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Visit) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Visit) GetPersonId() int64 {
+	if x != nil {
+		return x.PersonId
+	}
+	return 0
+}
+
+func (x *Visit) GetPlaceId() int64 {
+	if x != nil {
+		return x.PlaceId
+	}
+	return 0
+}
+
+func (x *Visit) GetVisitedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.VisitedAt
+	}
+	return nil
+}
+
+func (x *Visit) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *Visit) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+type AddVisitRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Visit *Visit `protobuf:"bytes,1,opt,name=visit,proto3" json:"visit,omitempty"`
+}
+
+func (x *AddVisitRequest) Reset() {
+	*x = AddVisitRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AddVisitRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddVisitRequest) ProtoMessage() {}
+
+func (x *AddVisitRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddVisitRequest.ProtoReflect.Descriptor instead.
+func (*AddVisitRequest) Descriptor() ([]byte, []int) {
+	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AddVisitRequest) GetVisit() *Visit {
+	if x != nil {
+		return x.Visit
+	}
+	return nil
+}
+
+type AddVisitResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Visit *Visit `protobuf:"bytes,1,opt,name=visit,proto3" json:"visit,omitempty"`
+}
+
+func (x *AddVisitResponse) Reset() {
+	*x = AddVisitResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AddVisitResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddVisitResponse) ProtoMessage() {}
+
+func (x *AddVisitResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddVisitResponse.ProtoReflect.Descriptor instead.
+func (*AddVisitResponse) Descriptor() ([]byte, []int) {
+	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AddVisitResponse) GetVisit() *Visit {
+	if x != nil {
+		return x.Visit
+	}
+	return nil
+}
+
+type DeletePersonRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+}
+
+func (x *DeletePersonRequest) Reset() {
+	*x = DeletePersonRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DeletePersonRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePersonRequest) ProtoMessage() {}
+
+func (x *DeletePersonRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePersonRequest.ProtoReflect.Descriptor instead.
+func (*DeletePersonRequest) Descriptor() ([]byte, []int) {
+	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeletePersonRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type DeletePersonResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *DeletePersonResponse) Reset() {
+	*x = DeletePersonResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DeletePersonResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePersonResponse) ProtoMessage() {}
+
+func (x *DeletePersonResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePersonResponse.ProtoReflect.Descriptor instead.
+func (*DeletePersonResponse) Descriptor() ([]byte, []int) {
+	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescGZIP(), []int{10}
+}
+
 var File_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto protoreflect.FileDescriptor
 
 var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDesc = []byte{
@@ -405,7 +671,38 @@ var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_raw
 	0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76,
 	0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2e,
 	0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x2e,
-	0x50, 0x6c, 0x61, 0x63, 0x65, 0x52, 0x05, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x32, 0xbe, 0x02, 0x0a,
+	0x50, 0x6c, 0x61, 0x63, 0x65, 0x52, 0x05, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x22, 0xe7, 0x01, 0x0a,
+	0x05, 0x56, 0x69, 0x73, 0x69, 0x74, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x03, 0x52, 0x02, 0x69, 0x64, 0x12, 0x1b, 0x0a, 0x09, 0x70, 0x65, 0x72, 0x73, 0x6f, 0x6e,
+	0x5f, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x03, 0x52, 0x08, 0x70, 0x65, 0x72, 0x73, 0x6f,
+	0x6e, 0x49, 0x64, 0x12, 0x19, 0x0a, 0x08, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x5f, 0x69, 0x64, 0x18,
+	0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x07, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x49, 0x64, 0x12, 0x39,
+	0x0a, 0x0a, 0x76, 0x69, 0x73, 0x69, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x04, 0x20, 0x01,
+	0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x09,
+	0x76, 0x69, 0x73, 0x69, 0x74, 0x65, 0x64, 0x41, 0x74, 0x12, 0x20, 0x0a, 0x0b, 0x64, 0x65, 0x73,
+	0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0b,
+	0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x39, 0x0a, 0x0a, 0x75,
+	0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x06, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75,
+	0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x09, 0x75, 0x70, 0x64,
+	0x61, 0x74, 0x65, 0x64, 0x41, 0x74, 0x22, 0x61, 0x0a, 0x0f, 0x41, 0x64, 0x64, 0x56, 0x69, 0x73,
+	0x69, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x4e, 0x0a, 0x05, 0x76, 0x69, 0x73,
+	0x69, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x38, 0x2e, 0x68, 0x73, 0x2e, 0x72, 0x32,
+	0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
+	0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2e, 0x70, 0x65, 0x6f,
+	0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x2e, 0x56, 0x69, 0x73,
+	0x69, 0x74, 0x52, 0x05, 0x76, 0x69, 0x73, 0x69, 0x74, 0x22, 0x62, 0x0a, 0x10, 0x41, 0x64, 0x64,
+	0x56, 0x69, 0x73, 0x69, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4e, 0x0a,
+	0x05, 0x76, 0x69, 0x73, 0x69, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x38, 0x2e, 0x68,
+	0x73, 0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72,
+	0x76, 0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67,
+	0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62,
+	0x2e, 0x56, 0x69, 0x73, 0x69, 0x74, 0x52, 0x05, 0x76, 0x69, 0x73, 0x69, 0x74, 0x22, 0x25, 0x0a,
+	0x13, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x65, 0x72, 0x73, 0x6f, 0x6e, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03,
+	0x52, 0x02, 0x69, 0x64, 0x22, 0x16, 0x0a, 0x14, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x65,
+	0x72, 0x73, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0xf6, 0x04, 0x0a,
 	0x0d, 0x50, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x96,
 	0x01, 0x0a, 0x09, 0x41, 0x64, 0x64, 0x50, 0x65, 0x72, 0x73, 0x6f, 0x6e, 0x12, 0x43, 0x2e, 0x68,
 	0x73, 0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72,
@@ -425,11 +722,31 @@ var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_raw
 	0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
 	0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2e, 0x70, 0x65, 0x6f,
 	0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x2e, 0x41, 0x64, 0x64,
-	0x50, 0x6c, 0x61, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x36, 0x5a,
-	0x34, 0x68, 0x73, 0x2e, 0x69, 0x72, 0x2f, 0x72, 0x32, 0x2f, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70,
-	0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2f, 0x74, 0x72, 0x61,
-	0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2f, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2f, 0x70, 0x65, 0x6f,
-	0x70, 0x6c, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x50, 0x6c, 0x61, 0x63, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x93, 0x01,
+	0x0a, 0x08, 0x41, 0x64, 0x64, 0x56, 0x69, 0x73, 0x69, 0x74, 0x12, 0x42, 0x2e, 0x68, 0x73, 0x2e,
+	0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69,
+	0x63, 0x65, 0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2e, 0x70,
+	0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x2e, 0x41,
+	0x64, 0x64, 0x56, 0x69, 0x73, 0x69, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x43,
+	0x2e, 0x68, 0x73, 0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73,
+	0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69,
+	0x6e, 0x67, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65,
+	0x70, 0x62, 0x2e, 0x41, 0x64, 0x64, 0x56, 0x69, 0x73, 0x69, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x9f, 0x01, 0x0a, 0x0c, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x65,
+	0x72, 0x73, 0x6f, 0x6e, 0x12, 0x46, 0x2e, 0x68, 0x73, 0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73,
+	0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2e,
+	0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e,
+	0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50,
+	0x65, 0x72, 0x73, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x47, 0x2e, 0x68,
+	0x73, 0x2e, 0x72, 0x32, 0x2e, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72,
+	0x76, 0x69, 0x63, 0x65, 0x61, 0x70, 0x69, 0x2e, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67,
+	0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x2e, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62,
+	0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x65, 0x72, 0x73, 0x6f, 0x6e, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x36, 0x5a, 0x34, 0x68, 0x73, 0x2e, 0x69, 0x72, 0x2f, 0x72,
+	0x32, 0x2f, 0x72, 0x32, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63,
+	0x65, 0x61, 0x70, 0x69, 0x2f, 0x74, 0x72, 0x61, 0x63, 0x6b, 0x69, 0x6e, 0x67, 0x2f, 0x70, 0x65,
+	0x6f, 0x70, 0x6c, 0x65, 0x2f, 0x70, 0x65, 0x6f, 0x70, 0x6c, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70,
+	0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -444,7 +761,7 @@ func file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_ra
 	return file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDescData
 }
 
-var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_goTypes = []interface{}{
 	(*Person)(nil),                // 0: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person
 	(*AddPersonRequest)(nil),      // 1: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonRequest
@@ -452,24 +769,37 @@ var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_goT
 	(*Place)(nil),                 // 3: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place
 	(*AddPlaceRequest)(nil),       // 4: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceRequest
 	(*AddPlaceResponse)(nil),      // 5: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceResponse
-	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
+	(*Visit)(nil),                 // 6: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Visit
+	(*AddVisitRequest)(nil),       // 7: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitRequest
+	(*AddVisitResponse)(nil),      // 8: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitResponse
+	(*DeletePersonRequest)(nil),   // 9: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.DeletePersonRequest
+	(*DeletePersonResponse)(nil),  // 10: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.DeletePersonResponse
+	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 }
 var file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_depIdxs = []int32{
-	6, // 0: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 1: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonRequest.person:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person
-	0, // 2: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonResponse.person:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person
-	6, // 3: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place.updated_at:type_name -> google.protobuf.Timestamp
-	3, // 4: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceRequest.place:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place
-	3, // 5: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceResponse.place:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place
-	1, // 6: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPerson:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonRequest
-	4, // 7: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPlace:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceRequest
-	2, // 8: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPerson:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonResponse
-	5, // 9: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPlace:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceResponse
-	8, // [8:10] is the sub-list for method output_type
-	6, // [6:8] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	11, // 0: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 1: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonRequest.person:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person
+	0,  // 2: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonResponse.person:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Person
+	11, // 3: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place.updated_at:type_name -> google.protobuf.Timestamp
+	3,  // 4: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceRequest.place:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place
+	3,  // 5: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceResponse.place:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Place
+	11, // 6: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Visit.visited_at:type_name -> google.protobuf.Timestamp
+	11, // 7: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Visit.updated_at:type_name -> google.protobuf.Timestamp
+	6,  // 8: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitRequest.visit:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Visit
+	6,  // 9: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitResponse.visit:type_name -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.Visit
+	1,  // 10: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPerson:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonRequest
+	4,  // 11: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPlace:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceRequest
+	7,  // 12: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddVisit:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitRequest
+	9,  // 13: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.DeletePerson:input_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.DeletePersonRequest
+	2,  // 14: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPerson:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPersonResponse
+	5,  // 15: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddPlace:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddPlaceResponse
+	8,  // 16: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.AddVisit:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.AddVisitResponse
+	10, // 17: hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService.DeletePerson:output_type -> hs.r2.r2sampleserviceapi.tracking.people.peoplepb.DeletePersonResponse
+	14, // [14:18] is the sub-list for method output_type
+	10, // [10:14] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_init() }
@@ -550,6 +880,66 @@ func file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_in
 				return nil
 			}
 		}
+		file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*Visit); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*AddVisitRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*AddVisitResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*DeletePersonRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*DeletePersonResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -557,7 +947,7 @@ func file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_in
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_tracking_people_peoplepb_r2sampleserviceapi_tracking_peoplepb_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
