@@ -23,6 +23,7 @@ const _ = grpc.SupportPackageIsVersion7
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PeopleServiceClient interface {
 	AddPerson(ctx context.Context, in *AddPersonRequest, opts ...grpc.CallOption) (*AddPersonResponse, error)
+	AddPlace(ctx context.Context, in *AddPlaceRequest, opts ...grpc.CallOption) (*AddPlaceResponse, error)
 }
 
 type peopleServiceClient struct {
@@ -42,11 +43,21 @@ func (c *peopleServiceClient) AddPerson(ctx context.Context, in *AddPersonReques
 	return out, nil
 }
 
+func (c *peopleServiceClient) AddPlace(ctx context.Context, in *AddPlaceRequest, opts ...grpc.CallOption) (*AddPlaceResponse, error) {
+	out := new(AddPlaceResponse)
+	err := c.cc.Invoke(ctx, "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/AddPlace", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PeopleServiceServer is the server API for PeopleService service.
 // All implementations must embed UnimplementedPeopleServiceServer
 // for forward compatibility
 type PeopleServiceServer interface {
 	AddPerson(context.Context, *AddPersonRequest) (*AddPersonResponse, error)
+	AddPlace(context.Context, *AddPlaceRequest) (*AddPlaceResponse, error)
 	mustEmbedUnimplementedPeopleServiceServer()
 }
 
@@ -56,6 +67,9 @@ type UnimplementedPeopleServiceServer struct {
 
 func (UnimplementedPeopleServiceServer) AddPerson(context.Context, *AddPersonRequest) (*AddPersonResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddPerson not implemented")
+}
+func (UnimplementedPeopleServiceServer) AddPlace(context.Context, *AddPlaceRequest) (*AddPlaceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddPlace not implemented")
 }
 func (UnimplementedPeopleServiceServer) mustEmbedUnimplementedPeopleServiceServer() {}
 
@@ -88,6 +102,24 @@ func _PeopleService_AddPerson_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PeopleService_AddPlace_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddPlaceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PeopleServiceServer).AddPlace(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/hs.r2.r2sampleserviceapi.tracking.people.peoplepb.PeopleService/AddPlace",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PeopleServiceServer).AddPlace(ctx, req.(*AddPlaceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PeopleService_ServiceDesc is the grpc.ServiceDesc for PeopleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -98,6 +130,10 @@ var PeopleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddPerson",
 			Handler:    _PeopleService_AddPerson_Handler,
+		},
+		{
+			MethodName: "AddPlace",
+			Handler:    _PeopleService_AddPlace_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

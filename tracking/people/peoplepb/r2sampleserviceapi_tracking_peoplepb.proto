@@ -19,6 +19,22 @@ message AddPersonResponse {
     Person person = 1;
 }
 
+message Place {
+    int64 id = 1;
+    string full_name = 2;
+    string info = 3;
+    google.protobuf.Timestamp updated_at = 4;
+}
+
+message AddPlaceRequest {
+    Place place = 1;
+}
+
+message AddPlaceResponse {
+    Place place = 1;
+}
+
 service PeopleService {
     rpc AddPerson(AddPersonRequest) returns (AddPersonResponse);
+    rpc AddPlace(AddPlaceRequest) returns (AddPlaceResponse);
 }
