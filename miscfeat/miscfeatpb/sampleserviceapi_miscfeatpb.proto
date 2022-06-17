@@ -10,6 +10,7 @@ message DaysAfterNowRequest {
 
 message DaysAfterNowResponse {
     google.protobuf.Timestamp the_time = 1;
+    string persian_time = 2;
 }
 
 service MiscFeatService {
