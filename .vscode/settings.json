@@ -23,5 +23,9 @@
         "protoreflect",
         "sampleserviceapi",
         "timestamppb"
-    ]
+    ],
+    "cSpell.enabledFileTypes": {
+        "go.mod": false,
+        "go.sum": false
+    }
 }
